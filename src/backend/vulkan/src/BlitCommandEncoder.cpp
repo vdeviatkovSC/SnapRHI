@@ -87,7 +87,7 @@ void BlitCommandEncoder::copyBufferToTexture(snap::rhi::Buffer* srcBuffer,
             .bufferOffset = copyInfo.bufferOffset, // Must be a multiple of 4
             .bufferRowLength = bufferRowLength,
             .bufferImageHeight =
-                copyInfo.bytesPerRow ? copyInfo.bytesPerSlice / copyInfo.bytesPerRow : /*Tightly packed*/ 0,
+               copyInfo.bytesPerRow ? static_cast<uint32_t>(copyInfo.bytesPerSlice / copyInfo.bytesPerRow) : /*Tightly packed*/ 0,
             .imageSubresource =
                 {
                     .aspectMask = getImageAspectFlags(dstTextureCreateInfo.format),
@@ -168,7 +168,7 @@ void BlitCommandEncoder::copyTextureToBuffer(snap::rhi::Texture* srcTexture,
             .bufferOffset = copyInfo.bufferOffset, // Must be a multiple of 4
             .bufferRowLength = bufferRowLength,
             .bufferImageHeight =
-                copyInfo.bytesPerRow ? copyInfo.bytesPerSlice / copyInfo.bytesPerRow : /*Tightly packed*/ 0,
+               copyInfo.bytesPerRow ? static_cast<uint32_t>(copyInfo.bytesPerSlice / copyInfo.bytesPerRow) : /*Tightly packed*/ 0,
             .imageSubresource =
                 {
                     .aspectMask = getImageAspectFlags(srcTextureCreateInfo.format),
